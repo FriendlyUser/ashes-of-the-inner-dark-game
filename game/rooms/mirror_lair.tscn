@@ -1,0 +1,376 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_freeform.gd" id="1_cofe4"]
+[ext_resource type="Resource" path="res://asset_packs/mossgrove/freeform/styles/deep_crystal.freeform.tres" id="2_uvw7g"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/moves/mds_move_boss.gd" id="3_g60xp"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_dialogue_line.gd" id="4_631nb"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_dialogue_data.gd" id="5_plbsd"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_enemy_data.gd" id="6_s35bx"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_combat_stats.gd" id="7_7o5u0"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/enemies/mds_arena_door.gd" id="8_5yfmr"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/enemies/mds_boss_arena.gd" id="9_3hfg5"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_gate_barrier.gd" id="10_qy5kh"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/world/mds_health_upgrade.gd" id="11_uv1hy"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_item_data.gd" id="12_rn6hr"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_gate.gd" id="13_ln6o4"]
+[ext_resource type="Resource" path="res://asset_packs/mossgrove/freeform/styles/jungle_foliage.freeform.tres" id="14_631nb"]
+[ext_resource type="Texture2D" path="res://asset_packs/mossgrove/freeform/clumps.png" id="15_plbsd"]
+[ext_resource type="Resource" path="res://asset_packs/mossgrove/freeform/styles/foreground_silhouette.freeform.tres" id="16_s35bx"]
+
+[sub_resource type="Resource" id="Resource_3fbo3"]
+script = ExtResource("4_631nb")
+speaker = "Vesper"
+text = "Look at you. The lamplighter who let the lamps go dark. Shall I show you what they see?"
+
+[sub_resource type="Resource" id="Resource_q6js1"]
+script = ExtResource("4_631nb")
+speaker = "Wren"
+text = "You only show me what I'm afraid they see."
+from_player = true
+
+[sub_resource type="Resource" id="Resource_a4ifn"]
+script = ExtResource("4_631nb")
+speaker = "Vesper"
+text = "And what's the difference, darling?"
+
+[sub_resource type="Resource" id="Resource_7o4kq"]
+script = ExtResource("5_plbsd")
+id = "boss_intro_4"
+lines = Array[ExtResource("4_631nb")]([SubResource("Resource_3fbo3"), SubResource("Resource_q6js1"), SubResource("Resource_a4ifn")])
+
+[sub_resource type="Resource" id="Resource_n73k0"]
+script = ExtResource("4_631nb")
+speaker = "Vesper"
+text = "Without me... who will make you small enough to hide?"
+
+[sub_resource type="Resource" id="Resource_tbgbc"]
+script = ExtResource("4_631nb")
+speaker = "Wren"
+text = "No one. I'm done hiding."
+from_player = true
+
+[sub_resource type="Resource" id="Resource_0i8sg"]
+script = ExtResource("4_631nb")
+speaker = "Vesper"
+text = "How... unbecoming. How... brave."
+
+[sub_resource type="Resource" id="Resource_5yjso"]
+script = ExtResource("5_plbsd")
+id = "boss_defeat_4"
+lines = Array[ExtResource("4_631nb")]([SubResource("Resource_n73k0"), SubResource("Resource_tbgbc"), SubResource("Resource_0i8sg")])
+
+[sub_resource type="Resource" id="Resource_q05ce"]
+script = ExtResource("7_7o5u0")
+max_health = 30
+contact_damage = 2
+
+[sub_resource type="Resource" id="Resource_pwnqu"]
+script = ExtResource("6_s35bx")
+id = "demon_4"
+display_name = "Vesper, the Mirror Wraith"
+stats = SubResource("Resource_q05ce")
+currency_drop = Vector2i(140, 210)
+bestiary_text = "The demon of Shame."
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5uw1"]
+size = Vector2(30, 132)
+
+[sub_resource type="Resource" id="Resource_oswf1"]
+script = ExtResource("12_rn6hr")
+id = "health_fragment"
+display_name = "Health Fragment"
+description = "Four make one more health."
+category = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ympgp"]
+size = Vector2(48, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lmaaw"]
+size = Vector2(128, 48)
+
+[node name="MirrorLair" type="Node2D" unique_id=1910783411]
+
+[node name="MapBounds" type="Node2D" parent="." unique_id=1180055478]
+
+[node name="Rect1" type="ReferenceRect" parent="MapBounds" unique_id=1562007272]
+offset_right = 1728.0
+offset_bottom = 864.0
+
+[node name="Freeform" type="Node2D" parent="." unique_id=2079306584]
+modulate = Color(0.92, 0.82, 1, 1)
+z_index = 1
+
+[node name="Ground" type="Node2D" parent="Freeform" unique_id=159440111]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(1436, 960, 1372.1666, 960, 1308.3334, 960, 1244.5, 960, 1180.6666, 960, 1116.8334, 960, 1053, 960, 989.1667, 960, 925.3333, 960, 861.5, 960, 797.6667, 960, 733.8333, 960, 670, 960, 606.1666, 960, 542.3334, 960, 478.5, 960, 414.66663, 960, 350.83337, 960, 287, 960, 223.16663, 960, 159.33337, 960, 95.5, 960, 31.666626, 960, -32.166626, 960, -96, 960, -96, 896, -96, 832, -96, 768, -27.181816, 768, 41.636368, 768, 110.454544, 768, 179.27274, 768, 248.09091, 768, 316.9091, 768, 385.72726, 768, 454.54547, 768, 523.36365, 768, 592.1818, 768, 661, 768, 729.8182, 768, 798.63635, 768, 867.4545, 768, 936.2727, 768, 1005.09094, 768, 1073.909, 768, 1142.7273, 768, 1211.5454, 768, 1280.3636, 768, 1349.1818, 768, 1418, 768, 1436, 786, 1436, 844, 1436, 902)
+style = ExtResource("2_uvw7g")
+seed_value = 79889
+
+[node name="Rock" type="Node2D" parent="Freeform" unique_id=1814242702]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(1824, 960, 1772, 960, 1720, 960, 1668, 960, 1616, 960, 1564, 960, 1564, 897.3333, 1564, 834.6667, 1564, 772, 1564, 768, 1568, 768, 1660, 768, 1664, 768, 1664, 764, 1664, 696.8889, 1664, 629.7778, 1664, 562.6666, 1659.3271, 495.55554, 1651.2678, 428.44443, 1644.5032, 361.3333, 1653.0521, 294.22223, 1658.7327, 227.11108, 1664, 160, 1643.2, 116.8, 1600, 96, 1474, 96, 1430.8, 116.8, 1410, 160, 1420.8428, 225.42857, 1420.4305, 290.85715, 1424.3419, 356.2857, 1421.6558, 421.7143, 1419.618, 487.14285, 1426.8752, 552.5714, 1410, 618, 1392, 636, 1378, 636, 1360, 618, 1350.8049, 552.5714, 1355.5, 487.14285, 1352.8573, 421.7143, 1350.4327, 356.2857, 1350.4973, 290.85715, 1342.5419, 225.42856, 1360, 160, 1339.2, 116.8, 1296, 96, 1234.5264, 110.24039, 1173.0526, 103.61528, 1111.579, 108.09275, 1050.1052, 109.609215, 988.6316, 111.81552, 927.1579, 114.774765, 865.6842, 116.59981, 804.2105, 114.73529, 742.7368, 104.208405, 681.2631, 107.58339, 619.7895, 110.03022, 558.3158, 108.23246, 496.8421, 112.871284, 435.3684, 113.794754, 373.8947, 105.05347, 312.42102, 102.775604, 250.94739, 106.42565, 189.47363, 107.464264, 128, 96, 84.8, 116.8, 64, 160, 71.51302, 224.28572, 72.5643, 288.57144, 78.36547, 352.85715, 80.70509, 417.14288, 86.5, 481.4286, 71.524284, 545.7143, 64, 610, 46, 628, -1.3333359, 628, -48.66667, 628, -96, 628, -96, 562.1818, -96, 496.36365, -96, 430.54547, -96, 364.72726, -96, 298.9091, -96, 233.09091, -96, 167.27274, -96, 101.45453, -96, 35.636353, -96, -30.181824, -96, -96, -24.888885, -96, 46.22223, -96, 117.33333, -96, 188.44446, -96, 259.55554, -96, 330.66666, -96, 401.77777, -96, 472.88892, -96, 544, -96, 615.1111, -96, 686.2222, -96, 757.3333, -96, 828.44446, -96, 899.55554, -96, 970.66675, -96, 1041.7778, -96, 1112.8889, -96, 1184, -96, 1255.1111, -96, 1326.2222, -96, 1397.3334, -96, 1468.4445, -96, 1539.5557, -96, 1610.6666, -96, 1681.7777, -96, 1752.8889, -96, 1824, -96, 1824, -25.599998, 1824, 44.800003, 1824, 115.2, 1824, 185.6, 1824, 256, 1824, 326.4, 1824, 396.8, 1824, 467.2, 1824, 537.60004, 1824, 608, 1824, 678.4, 1824, 748.8, 1824, 819.2, 1824, 889.6)
+style = ExtResource("2_uvw7g")
+seed_value = 46610
+
+[node name="Ledge2" type="Node2D" parent="Freeform" unique_id=1211651567]
+position = Vector2(1090, 560)
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(-90, 0, -80, 0, -26.666666, 0, 26.666666, 0, 80, 0, 90, 0, 93, 15.2, 57.70119, 36.218468, 17.395828, 43.460114, -32.30107, 41.19724, -67.97123, 31.944124, -93, 15.2)
+style = ExtResource("2_uvw7g")
+seed_value = 47762
+override_collision = true
+role = 1
+one_way = true
+
+[node name="Ledge1" type="Node2D" parent="Freeform" unique_id=242440185]
+position = Vector2(390, 560)
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(-90, 0, -80, 0, -26.666666, 0, 26.666666, 0, 80, 0, 90, 0, 93, 15.2, 52.600002, 33.974487, 13.086983, 41.379692, -38.75538, 41.462635, -63.301033, 31.865475, -93, 15.2)
+style = ExtResource("2_uvw7g")
+seed_value = 77380
+override_collision = true
+role = 1
+one_way = true
+
+[node name="KeepClear" type="Node2D" parent="." unique_id=71567452]
+
+[node name="Area1" type="ReferenceRect" parent="KeepClear" unique_id=390352533 groups=["mds_protected"]]
+offset_left = 100.0
+offset_top = 300.0
+offset_right = 1350.0
+offset_bottom = 768.0
+
+[node name="Area2" type="ReferenceRect" parent="KeepClear" unique_id=1932638665 groups=["mds_protected"]]
+offset_left = 1410.0
+offset_top = 600.0
+offset_right = 1664.0
+offset_bottom = 768.0
+
+[node name="Effects" type="Node2D" parent="." unique_id=1684987263]
+
+[node name="Demon" type="CharacterBody2D" parent="." unique_id=1121832425]
+position = Vector2(1000, 468)
+script = ExtResource("3_g60xp")
+recipe = "twin_swooper"
+boss_name = "Vesper"
+intro_dialogue = SubResource("Resource_7o4kq")
+defeat_dialogue = SubResource("Resource_5yjso")
+data = SubResource("Resource_pwnqu")
+respawn = 2
+body_size = Vector2(56, 96)
+gravity = 1800.0
+look = 5
+body_color = Color(0.32, 0.34, 0.42, 1)
+particle_palette = PackedColorArray()
+metadata/mds_boss_name = "Vesper"
+
+[node name="ArenaDoor" type="StaticBody2D" parent="." unique_id=1540907949]
+position = Vector2(110, 693)
+script = ExtResource("8_5yfmr")
+size = Vector2(40, 150)
+
+[node name="Arena" type="Area2D" parent="." unique_id=154350719 node_paths=PackedStringArray("boss", "doors")]
+position = Vector2(820, 470)
+script = ExtResource("9_3hfg5")
+boss = NodePath("../Demon")
+doors = [NodePath("../ArenaDoor")]
+frame_area = Rect2(64, 96, 1300, 672)
+size = Vector2(1100, 600)
+
+[node name="LanternGate" type="StaticBody2D" parent="." unique_id=289622299]
+position = Vector2(1385, 702)
+script = ExtResource("10_qy5kh")
+requires = PackedStringArray("boss:Vesper")
+bar_color = Color(0.3, 0.22, 0.26, 1)
+
+[node name="@CollisionShape2D@6" type="CollisionShape2D" parent="LanternGate" unique_id=1579202873]
+shape = SubResource("RectangleShape2D_j5uw1")
+
+[node name="HeartEmber" type="Area2D" parent="." unique_id=266667934]
+position = Vector2(1610, 730)
+script = ExtResource("11_uv1hy")
+fragments_per_upgrade = 1
+item = SubResource("Resource_oswf1")
+color = Color(0.95, 0.45, 0.5, 1)
+metadata/mds_grants = PackedStringArray("item:health_fragment")
+
+[node name="Gates" type="Node2D" parent="." unique_id=1934314069]
+
+[node name="left1" type="Area2D" parent="Gates" unique_id=1925936341]
+position = Vector2(0, 708)
+collision_layer = 0
+script = ExtResource("13_ln6o4")
+
+[node name="Shape" type="CollisionShape2D" parent="Gates/left1" unique_id=762343931]
+shape = SubResource("RectangleShape2D_ympgp")
+
+[node name="bot1" type="Area2D" parent="Gates" unique_id=1512177828]
+position = Vector2(1500, 864)
+collision_layer = 0
+script = ExtResource("13_ln6o4")
+
+[node name="Shape" type="CollisionShape2D" parent="Gates/bot1" unique_id=1573724899]
+shape = SubResource("RectangleShape2D_lmaaw")
+
+[node name="FreeformBack" type="Node2D" parent="." unique_id=204751444]
+z_index = -8
+
+[node name="Stalactite1" type="Node2D" parent="FreeformBack" unique_id=1050145072]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(570.6267, 76, 219.31749, 76, 219.31749, 112, 221.76903, 112, 235.66106, 153.46432, 249.55309, 112, 266.1973, 112, 289.0029, 189.31088, 311.8085, 112, 329.98083, 112, 351.02176, 176.71143, 372.06268, 112, 390.98245, 112, 416.12506, 145.26466, 441.26767, 112, 452.6492, 112, 465.87894, 132.7016, 479.10864, 112, 496.77274, 112, 516.9596, 190.4508, 537.1464, 112, 570.6267, 112)
+style = ExtResource("14_631nb")
+solid = false
+smooth = false
+seed_value = 84098
+metadata/mds_decor = true
+
+[node name="Stalactite2" type="Node2D" parent="FreeformBack" unique_id=757180465]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(1331.6204, 72, 982.871, 72, 982.871, 108, 986.6143, 108, 1007.82684, 142.17621, 1029.0393, 108, 1037.5541, 108, 1050.5065, 197.90604, 1063.4589, 108, 1083.4084, 108, 1107.6395, 141.38127, 1131.8707, 108, 1146.2024, 108, 1168.8956, 152.64415, 1191.5887, 108, 1204.9011, 108, 1227.114, 200.86322, 1249.3268, 108, 1261.8074, 108, 1281.2928, 202.7973, 1300.7782, 108, 1331.6204, 108)
+style = ExtResource("14_631nb")
+solid = false
+smooth = false
+seed_value = 19687
+metadata/mds_decor = true
+
+[node name="StampsBack" type="Node2D" parent="." unique_id=867926752]
+z_index = -6
+
+[node name="Stamp1" type="Sprite2D" parent="StampsBack" unique_id=1416428974]
+position = Vector2(1494.2162, 88.868904)
+rotation = -3.113012
+scale = Vector2(0.8446048, -0.8446048)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(640, 128, 128, 128)
+metadata/mds_stamp = 13
+metadata/mds_decor = true
+
+[node name="Stamp2" type="Sprite2D" parent="StampsBack" unique_id=697401006]
+position = Vector2(158.95692, 96.47297)
+rotation = 0.058845237
+scale = Vector2(0.99676, 0.99676)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(512, 128, 128, 128)
+metadata/mds_stamp = 12
+metadata/mds_decor = true
+
+[node name="Stamp3" type="Sprite2D" parent="StampsBack" unique_id=1398901537]
+position = Vector2(289.51096, 99.82522)
+rotation = 3.1086452
+scale = Vector2(0.64880955, -0.64880955)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(640, 128, 128, 128)
+metadata/mds_stamp = 13
+metadata/mds_decor = true
+
+[node name="Stamp4" type="Sprite2D" parent="StampsBack" unique_id=1760989859]
+position = Vector2(384.64847, 102.32551)
+rotation = -3.086472
+scale = Vector2(0.82592154, -0.82592154)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(384, 128, 128, 128)
+metadata/mds_stamp = 11
+metadata/mds_decor = true
+
+[node name="Stamp5" type="Sprite2D" parent="StampsBack" unique_id=686684505]
+position = Vector2(562.3968, 104.22322)
+rotation = -0.03209316
+scale = Vector2(0.6928127, 0.6928127)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(640, 128, 128, 128)
+metadata/mds_stamp = 13
+metadata/mds_decor = true
+
+[node name="Stamp6" type="Sprite2D" parent="StampsBack" unique_id=822198310]
+position = Vector2(675.69666, 103.86083)
+rotation = 3.1004496
+scale = Vector2(0.8792512, -0.8792512)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(512, 128, 128, 128)
+metadata/mds_stamp = 12
+metadata/mds_decor = true
+
+[node name="Stamp7" type="Sprite2D" parent="StampsBack" unique_id=1243235528]
+position = Vector2(824.7097, 112.128624)
+rotation = -0.026153248
+scale = Vector2(0.9138837, 0.9138837)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(512, 128, 128, 128)
+metadata/mds_stamp = 12
+metadata/mds_decor = true
+
+[node name="Stamp8" type="Sprite2D" parent="StampsBack" unique_id=2080217711]
+position = Vector2(992.813, 107.64442)
+rotation = 3.1246166
+scale = Vector2(0.87091917, -0.87091917)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(640, 128, 128, 128)
+metadata/mds_stamp = 13
+metadata/mds_decor = true
+
+[node name="Stamp9" type="Sprite2D" parent="StampsBack" unique_id=1362455901]
+position = Vector2(1123.0243, 103.275314)
+rotation = -0.059080593
+scale = Vector2(0.7277235, 0.7277235)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(512, 128, 128, 128)
+metadata/mds_stamp = 12
+metadata/mds_decor = true
+
+[node name="Stamp10" type="Sprite2D" parent="StampsBack" unique_id=609568135]
+position = Vector2(1231.0598, 106.22686)
+rotation = 0.02938347
+scale = Vector2(0.63609314, 0.63609314)
+texture = ExtResource("15_plbsd")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(640, 128, 128, 128)
+metadata/mds_stamp = 13
+metadata/mds_decor = true
+
+[node name="FreeformFront" type="Node2D" parent="." unique_id=1402830172]
+z_index = 22
+
+[node name="Leaves1" type="Node2D" parent="FreeformFront" unique_id=1973114281]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(-96, -96, 296, -96, 296, 104, 272, 114.99276, 248, 108, 224, 121.09923, 200, 129.1063, 176, 122.64305, 152, 122.85066, 128, 137.8356, 104, 145.81737, 80, 182.53271, -96, 172.77725)
+style = ExtResource("16_s35bx")
+solid = false
+seed_value = 6994
+metadata/mds_decor = true
+
+[node name="Leaves2" type="Node2D" parent="FreeformFront" unique_id=1884252961]
+script = ExtResource("1_cofe4")
+points = PackedVector2Array(1824, -96, 1480, -96, 1480, 96, 1504, 101.318184, 1528, 105.52326, 1552, 104.08559, 1576, 115.74414, 1600, 124.34515, 1624, 153.07666, 1648, 187.22305, 1824, 176.68588)
+style = ExtResource("16_s35bx")
+solid = false
+seed_value = 20473
+metadata/mds_decor = true

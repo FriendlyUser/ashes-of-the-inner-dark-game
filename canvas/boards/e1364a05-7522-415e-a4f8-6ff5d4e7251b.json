@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "design-doc",
+      "type": "document",
+      "title": "Game Design Document",
+      "description": "Story, characters, 7 levels, controls, art & audio direction, asset list.",
+      "data": {
+        "documentId": "design"
+      }
+    },
+    {
+      "id": "node-art-wren",
+      "type": "asset",
+      "title": "Wren sprite sheet",
+      "description": "Production: player animations (idle, run, jump, fall, glide, dash, attack, hurt, wall slide, rest), 64x64 frames. Painted by tools/art/paint_cast.py.",
+      "data": {
+        "assetId": "art-wren",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-dread",
+      "type": "asset",
+      "title": "Dread, the Cinder Hound (Fear)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-dread",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-murmur",
+      "type": "asset",
+      "title": "Murmur, the Thousand Whispers (Doubt)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-murmur",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-wrath",
+      "type": "asset",
+      "title": "Wrath, the Thorn Knight (Anger)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-wrath",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-lament",
+      "type": "asset",
+      "title": "Lament, the Drowned Mother (Grief)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-lament",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-vesper",
+      "type": "asset",
+      "title": "Vesper, the Mirror Wraith (Shame)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-vesper",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-archivist",
+      "type": "asset",
+      "title": "The Archivist (Regret)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-archivist",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-hollow",
+      "type": "asset",
+      "title": "The Hollow (Guilt)",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd.",
+      "data": {
+        "assetId": "art-hollow",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-pip",
+      "type": "asset",
+      "title": "Pip (ember spirit)",
+      "description": "Production: guide NPC idle loop.",
+      "data": {
+        "assetId": "art-pip",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-brannoc",
+      "type": "asset",
+      "title": "Old Brannoc (shopkeeper)",
+      "description": "Production: shop NPC idle loop.",
+      "data": {
+        "assetId": "art-brannoc",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-horned_shade",
+      "type": "asset",
+      "title": "Horned Shade (charger)",
+      "description": "Production: enemy sheet, tinted per level.",
+      "data": {
+        "assetId": "art-horned_shade",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-gloom_eye",
+      "type": "asset",
+      "title": "Gloom Eye (turret)",
+      "description": "Production: enemy sheet, tinted per level.",
+      "data": {
+        "assetId": "art-gloom_eye",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-art-grasp",
+      "type": "asset",
+      "title": "Grasping Hand (ambusher)",
+      "description": "Production: enemy sheet, tinted per level.",
+      "data": {
+        "assetId": "art-grasp",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-wren",
+      "type": "asset",
+      "title": "Portrait: Wren",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-wren",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-pip",
+      "type": "asset",
+      "title": "Portrait: Pip",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-pip",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-brannoc",
+      "type": "asset",
+      "title": "Portrait: Brannoc",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-brannoc",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-dread",
+      "type": "asset",
+      "title": "Portrait: Dread",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-dread",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-murmur",
+      "type": "asset",
+      "title": "Portrait: Murmur",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-murmur",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-wrath",
+      "type": "asset",
+      "title": "Portrait: Wrath",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-wrath",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-lament",
+      "type": "asset",
+      "title": "Portrait: Lament",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-lament",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-vesper",
+      "type": "asset",
+      "title": "Portrait: Vesper",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-vesper",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-archivist",
+      "type": "asset",
+      "title": "Portrait: Archivist",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-archivist",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-portrait-hollow",
+      "type": "asset",
+      "title": "Portrait: Hollow",
+      "description": "Production: 256x256 dialogue portrait.",
+      "data": {
+        "assetId": "portrait-hollow",
+        "mediaType": "image"
+      }
+    },
+    {
+      "id": "node-music-title",
+      "type": "asset",
+      "title": "Title theme",
+      "description": "Production: synthesized looping music (tools/audio/synth.py).",
+      "data": {
+        "assetId": "music-title",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-music-lanes",
+      "type": "asset",
+      "title": "Cinder Lanes theme",
+      "description": "Production: synthesized looping music (tools/audio/synth.py).",
+      "data": {
+        "assetId": "music-lanes",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-music-boss",
+      "type": "asset",
+      "title": "Boss theme",
+      "description": "Production: synthesized looping music (tools/audio/synth.py).",
+      "data": {
+        "assetId": "music-boss",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-music-final_boss",
+      "type": "asset",
+      "title": "Final boss theme",
+      "description": "Production: synthesized looping music (tools/audio/synth.py).",
+      "data": {
+        "assetId": "music-final_boss",
+        "mediaType": "audio"
+      }
+    },
+    {
+      "id": "node-music-dawn",
+      "type": "asset",
+      "title": "Dawn / ending theme",
+      "description": "Production: synthesized looping music (tools/audio/synth.py).",
+      "data": {
+        "assetId": "music-dawn",
+        "mediaType": "audio"
+      }
+    }
+  ],
+  "edges": [],
+  "id": "e1364a05-7522-415e-a4f8-6ff5d4e7251b"
+}

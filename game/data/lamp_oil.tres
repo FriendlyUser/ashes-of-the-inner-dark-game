@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MDSItemData" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_heal_effect.gd" id="1_xpnfk"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_item_data.gd" id="2_7qb3r"]
+
+[sub_resource type="Resource" id="Resource_npfal"]
+script = ExtResource("1_xpnfk")
+amount = 3
+
+[resource]
+script = ExtResource("2_7qb3r")
+id = "lamp_oil"
+display_name = "Lamp Oil"
+description = "Brannoc's best. Use it to restore 3 health."
+category = 1
+max_stack = 9
+value = 30
+effect = SubResource("Resource_npfal")

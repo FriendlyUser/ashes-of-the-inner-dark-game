@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_freeform.gd" id="1_at831"]
+[ext_resource type="Resource" path="res://asset_packs/sunken_gardens/freeform/styles/garden_limestone.freeform.tres" id="2_trt35"]
+[ext_resource type="Resource" path="res://asset_packs/sunken_gardens/freeform/styles/garden_ledge.freeform.tres" id="3_qo1iw"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/environment/mds_bench.gd" id="3_w5tmw"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/npc/mds_npc.gd" id="4_qo1iw"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_dialogue_line.gd" id="5_mnprt"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_dialogue_data.gd" id="6_y470v"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/world/mds_lore_tablet.gd" id="7_6f1t3"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/npc/mds_shop.gd" id="8_4fof3"]
+[ext_resource type="Resource" path="res://game/data/lamp_oil.tres" id="9_qq0fi"]
+[ext_resource type="Resource" path="res://game/data/heart_ember.tres" id="10_kjmo0"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_shop_inventory.gd" id="11_0hygr"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/world/mds_dialogue_trigger.gd" id="12_krgc3"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_gate.gd" id="13_1fnu5"]
+[ext_resource type="Texture2D" path="res://asset_packs/sunken_gardens/freeform/clumps.png" id="15_mnprt"]
+[ext_resource type="Resource" path="res://asset_packs/sunken_gardens/freeform/styles/garden_foreground.freeform.tres" id="16_y470v"]
+
+[sub_resource type="Resource" id="Resource_n68td"]
+script = ExtResource("5_mnprt")
+speaker = "Pip"
+text = "See the glowing rings? Press GRAPPLE near one and the roots will pull you to it."
+
+[sub_resource type="Resource" id="Resource_86ntf"]
+script = ExtResource("6_y470v")
+id = "pip_5"
+lines = Array[ExtResource("5_mnprt")]([SubResource("Resource_n68td")])
+
+[sub_resource type="Resource" id="Resource_a7itm"]
+script = ExtResource("11_0hygr")
+entries = Array[Dictionary]([{
+"condition": "",
+"item": ExtResource("9_qq0fi"),
+"price": 30,
+"stock": -1
+}, {
+"condition": "",
+"item": ExtResource("10_kjmo0"),
+"price": 360,
+"stock": 1
+}])
+
+[sub_resource type="Resource" id="Resource_fng1c"]
+script = ExtResource("5_mnprt")
+speaker = "Brannoc"
+text = "I filed a 'what if' once. Then I lit the lamp anyway. That's the whole trick."
+
+[sub_resource type="Resource" id="Resource_bddce"]
+script = ExtResource("6_y470v")
+id = "brannoc_5"
+lines = Array[ExtResource("5_mnprt")]([SubResource("Resource_fng1c")])
+
+[sub_resource type="Resource" id="Resource_aaoao"]
+script = ExtResource("5_mnprt")
+speaker = "Pip"
+text = "The Archives. Every 'what if' you ever thought is filed here. Some shelves go on forever."
+
+[sub_resource type="Resource" id="Resource_yse6h"]
+script = ExtResource("5_mnprt")
+speaker = "Wren"
+text = "What if I'd lit the lamp. What if I'd walked him home."
+from_player = true
+
+[sub_resource type="Resource" id="Resource_opy0j"]
+script = ExtResource("5_mnprt")
+speaker = "Pip"
+text = "See? You're adding to it right now!"
+
+[sub_resource type="Resource" id="Resource_xd7ob"]
+script = ExtResource("6_y470v")
+id = "intro_5"
+lines = Array[ExtResource("5_mnprt")]([SubResource("Resource_aaoao"), SubResource("Resource_yse6h"), SubResource("Resource_opy0j")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bmud"]
+size = Vector2(128, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgbp8"]
+size = Vector2(48, 128)
+
+[node name="RootThreshold" type="Node2D" unique_id=1015339484]
+
+[node name="MapBounds" type="Node2D" parent="." unique_id=1926818821]
+
+[node name="Rect1" type="ReferenceRect" parent="MapBounds" unique_id=817926287]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Freeform" type="Node2D" parent="." unique_id=836759690]
+modulate = Color(0.82, 0.7, 0.56, 1)
+z_index = 1
+
+[node name="Ceiling" type="Node2D" parent="Freeform" unique_id=158362088]
+script = ExtResource("1_at831")
+points = PackedVector2Array(1248, -96, 1248, -31.5, 1248, 33, 1248, 97.5, 1248, 162, 1248, 226.5, 1248, 291, 1248, 355.5, 1248, 420, 1200.6666, 420, 1153.3334, 420, 1106, 420, 1088, 402, 1088, 342.4, 1065.5, 282.8, 1068.8412, 223.2, 1079.0087, 163.59999, 1088, 104, 1075, 77, 1048, 64, 1006, 64, 988, 46, 988, -96, 1053, -96, 1118, -96, 1183, -96)
+style = ExtResource("2_trt35")
+seed_value = 63961
+
+[node name="Rock" type="Node2D" parent="Freeform" unique_id=314756582]
+script = ExtResource("1_at831")
+points = PackedVector2Array(860, 46, 842, 64, 782.5, 64, 723, 74.87049, 663.5, 81.93178, 604, 79.86973, 544.5, 77.17325, 485, 70.63263, 425.5, 77.07416, 366, 75.12317, 306.5, 121.554184, 247, 97.09123, 187.5, 85.52164, 128, 64, 84.8, 84.8, 64, 128, 86.5, 198.66667, 79.5869, 269.33334, 72.47431, 340, 73.482414, 410.6667, 71.05923, 481.3333, 64, 552, 66.6, 557.4, 72, 560, 141.17647, 560, 210.35294, 560, 279.52942, 560, 348.70587, 560, 417.88235, 560, 487.05884, 560, 556.2353, 560, 625.41174, 560, 694.58826, 560, 763.7647, 560, 832.9412, 560, 902.1177, 560, 971.2941, 560, 1040.4706, 560, 1109.6471, 560, 1178.8235, 560, 1248, 560, 1248, 621.3333, 1248, 682.6667, 1248, 744, 1186.909, 744, 1125.8181, 744, 1064.7273, 744, 1003.63635, 744, 942.5454, 744, 881.4545, 744, 820.36365, 744, 759.2727, 744, 698.1818, 744, 637.0909, 744, 576, 744, 514.90906, 744, 453.81824, 744, 392.7273, 744, 331.63635, 744, 270.5454, 744, 209.45459, 744, 148.36365, 744, 87.272705, 744, 26.181763, 744, -34.909058, 744, -96, 744, -96, 674, -96, 604, -96, 534, -96, 464, -96, 394, -96, 324, -96, 254.00003, -96, 184, -96, 114, -96, 44, -96, -26, -96, -96, -27.71428, -96, 40.57144, -96, 108.85715, -96, 177.14288, -96, 245.42859, -96, 313.7143, -96, 382, -96, 450.28577, -96, 518.5714, -96, 586.8572, -96, 655.1428, -96, 723.4286, -96, 791.71423, -96, 860, -96)
+style = ExtResource("2_trt35")
+seed_value = 1561
+
+[node name="Ledge2" type="Node2D" parent="Freeform" unique_id=502873925]
+position = Vector2(710, 350)
+script = ExtResource("1_at831")
+points = PackedVector2Array(-70, 0, -60, 0, 0, 0, 60, 0, 70, 0, 73, 15.2, 48.517292, 33.863037, 9.1434765, 39.798504, -24.855837, 40.802555, -52.781162, 30.458431, -73, 15.2)
+style = ExtResource("3_qo1iw")
+seed_value = 41449
+role = 1
+one_way = true
+
+[node name="Ledge1" type="Node2D" parent="Freeform" unique_id=724891549]
+position = Vector2(495, 440)
+script = ExtResource("1_at831")
+points = PackedVector2Array(-75, 0, -65, 0, 0, 0, 65, 0, 75, 0, 78, 15.2, 44.156754, 32.499092, 18.497276, 39.76947, -30.512154, 39.85128, -54.71327, 35.981926, -78, 15.2)
+style = ExtResource("3_qo1iw")
+seed_value = 73000
+role = 1
+one_way = true
+
+[node name="KeepClear" type="Node2D" parent="." unique_id=785713980]
+
+[node name="Area1" type="ReferenceRect" parent="KeepClear" unique_id=1418961697 groups=["mds_protected"]]
+offset_left = 860.0
+offset_right = 988.0
+offset_bottom = 300.0
+
+[node name="Effects" type="Node2D" parent="." unique_id=513914111]
+
+[node name="Bench" type="Node2D" parent="." unique_id=1935553755]
+z_index = -1
+position = Vector2(300, 560)
+script = ExtResource("3_w5tmw")
+rest_actions = PackedStringArray("interact", "ui_up", "move_up")
+leave_actions = PackedStringArray("ui_left", "ui_right", "ui_down", "move_left", "move_right", "move_down", "jump", "ui_accept", "ui_cancel")
+size = Vector2(300, 240)
+affect_groups = PackedStringArray("player")
+
+[node name="Pip" type="Area2D" parent="." unique_id=1270331870]
+position = Vector2(560, 538)
+script = ExtResource("4_qo1iw")
+npc_name = "Pip"
+dialogue = SubResource("Resource_86ntf")
+size = Vector2(28, 44)
+
+[node name="Memory0" type="Area2D" parent="." unique_id=600298232]
+position = Vector2(780, 536)
+script = ExtResource("7_6f1t3")
+tablet_id = "root_0"
+title = "Index Card #7,342,118"
+text = "WHAT IF she had lit the lamp? OUTCOME: unknown. WHAT IF she had walked him home? OUTCOME: unknown. WHAT IF... (the card continues on the back, then on another card, and another)"
+prompt = "Remember"
+
+[node name="Brannoc" type="Area2D" parent="." unique_id=803906359]
+position = Vector2(150, 520)
+script = ExtResource("8_4fof3")
+inventory = SubResource("Resource_a7itm")
+shop_id = "brannoc_5"
+npc_name = "Brannoc"
+dialogue = SubResource("Resource_bddce")
+prompt = "Shop"
+size = Vector2(36, 80)
+body_color = Color(0.72, 0.6, 0.38, 1)
+
+[node name="PipIntro" type="Area2D" parent="." unique_id=1214777208]
+position = Vector2(924, 560)
+script = ExtResource("12_krgc3")
+dialogue = SubResource("Resource_xd7ob")
+trigger = 1
+speaker_name = "Pip"
+once = true
+size = Vector2(260, 220)
+
+[node name="Gates" type="Node2D" parent="." unique_id=474799852]
+
+[node name="top1" type="Area2D" parent="Gates" unique_id=1730447970]
+position = Vector2(924, 0)
+collision_layer = 0
+script = ExtResource("13_1fnu5")
+
+[node name="Shape" type="CollisionShape2D" parent="Gates/top1" unique_id=918763794]
+shape = SubResource("RectangleShape2D_6bmud")
+
+[node name="right1" type="Area2D" parent="Gates" unique_id=2058372667]
+position = Vector2(1152, 500)
+collision_layer = 0
+script = ExtResource("13_1fnu5")
+
+[node name="Shape" type="CollisionShape2D" parent="Gates/right1" unique_id=1763759096]
+shape = SubResource("RectangleShape2D_rgbp8")
+
+[node name="StampsBack" type="Node2D" parent="." unique_id=2019734858]
+z_index = -6
+
+[node name="Stamp1" type="Sprite2D" parent="StampsBack" unique_id=475578288]
+position = Vector2(172.02455, 75.49001)
+rotation = 0.023511546
+scale = Vector2(0.6449077, 0.6449077)
+texture = ExtResource("15_mnprt")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(0, 256, 128, 128)
+metadata/mds_stamp = 16
+metadata/mds_decor = true
+
+[node name="Stamp2" type="Sprite2D" parent="StampsBack" unique_id=1372442167]
+position = Vector2(306.90408, 117.41004)
+rotation = -3.102548
+scale = Vector2(0.570043, -0.570043)
+texture = ExtResource("15_mnprt")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(0, 256, 128, 128)
+metadata/mds_stamp = 16
+metadata/mds_decor = true
+
+[node name="Stamp3" type="Sprite2D" parent="StampsBack" unique_id=418443249]
+position = Vector2(392.39645, 69.77466)
+rotation = -0.052945018
+scale = Vector2(0.99976367, 0.99976367)
+texture = ExtResource("15_mnprt")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(896, 128, 128, 128)
+metadata/mds_stamp = 15
+metadata/mds_decor = true
+
+[node name="Stamp4" type="Sprite2D" parent="StampsBack" unique_id=228455067]
+position = Vector2(490.80856, 66.89561)
+rotation = 3.0818307
+scale = Vector2(0.60556674, -0.60556674)
+texture = ExtResource("15_mnprt")
+centered = false
+offset = Vector2(-64, -2.56)
+region_enabled = true
+region_rect = Rect2(896, 128, 128, 128)
+metadata/mds_stamp = 15
+metadata/mds_decor = true
+
+[node name="FreeformFront" type="Node2D" parent="." unique_id=21438429]
+z_index = 22
+
+[node name="Leaves1" type="Node2D" parent="FreeformFront" unique_id=1534024408]
+script = ExtResource("1_at831")
+points = PackedVector2Array(-96, -96, 272, -96, 272, 110, 248, 104.12779, 224, 107.16708, 200, 99.556305, 176, 95.23844, 152, 96.06068, 128, 93.79591, 104, 116.97346, 80, 155.29948, -96, 144.74957)
+style = ExtResource("16_y470v")
+solid = false
+seed_value = 9479
+metadata/mds_decor = true

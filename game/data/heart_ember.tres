@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MDSItemData" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_max_health_effect.gd" id="1_i1o6q"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_item_data.gd" id="2_scaxx"]
+
+[sub_resource type="Resource" id="Resource_ss370"]
+script = ExtResource("1_i1o6q")
+
+[resource]
+script = ExtResource("2_scaxx")
+id = "heart_ember"
+display_name = "Heart Ember"
+description = "A coal from a lantern you lit. One more health, for good."
+category = 3
+value = 220
+effect = SubResource("Resource_ss370")

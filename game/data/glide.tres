@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MDSAbilityData" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_ability_data.gd" id="1_sjb3m"]
+
+[resource]
+script = ExtResource("1_sjb3m")
+id = "glide"
+display_name = "Mourning Veil"
+description = "Hold JUMP while falling to drift on your cloak across wide chasms."
+requires = PackedStringArray()
+input_action = &"jump"

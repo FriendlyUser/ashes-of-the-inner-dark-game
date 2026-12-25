@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "assets": {
+    "art-wren": {
+      "name": "Wren sprite sheet",
+      "path": "game/art/wren.png",
+      "description": "Production: player animations (idle, run, jump, fall, glide, dash, attack, hurt, wall slide, rest), 64x64 frames. Painted by tools/art/paint_cast.py."
+    },
+    "art-dread": {
+      "name": "Dread, the Cinder Hound (Fear)",
+      "path": "game/art/dread.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-murmur": {
+      "name": "Murmur, the Thousand Whispers (Doubt)",
+      "path": "game/art/murmur.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-wrath": {
+      "name": "Wrath, the Thorn Knight (Anger)",
+      "path": "game/art/wrath.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-lament": {
+      "name": "Lament, the Drowned Mother (Grief)",
+      "path": "game/art/lament.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-vesper": {
+      "name": "Vesper, the Mirror Wraith (Shame)",
+      "path": "game/art/vesper.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-archivist": {
+      "name": "The Archivist (Regret)",
+      "path": "game/art/archivist.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-hollow": {
+      "name": "The Hollow (Guilt)",
+      "path": "game/art/hollow.png",
+      "description": "Production: demon boss sheet (idle, attack, hurt), skinned onto the MDS boss by game/scripts/director.gd."
+    },
+    "art-pip": {
+      "name": "Pip (ember spirit)",
+      "path": "game/art/pip.png",
+      "description": "Production: guide NPC idle loop."
+    },
+    "art-brannoc": {
+      "name": "Old Brannoc (shopkeeper)",
+      "path": "game/art/brannoc.png",
+      "description": "Production: shop NPC idle loop."
+    },
+    "art-horned_shade": {
+      "name": "Horned Shade (charger)",
+      "path": "game/art/horned_shade.png",
+      "description": "Production: enemy sheet, tinted per level."
+    },
+    "art-gloom_eye": {
+      "name": "Gloom Eye (turret)",
+      "path": "game/art/gloom_eye.png",
+      "description": "Production: enemy sheet, tinted per level."
+    },
+    "art-grasp": {
+      "name": "Grasping Hand (ambusher)",
+      "path": "game/art/grasp.png",
+      "description": "Production: enemy sheet, tinted per level."
+    },
+    "portrait-wren": {
+      "name": "Portrait: Wren",
+      "path": "game/art/portraits/wren.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-pip": {
+      "name": "Portrait: Pip",
+      "path": "game/art/portraits/pip.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-brannoc": {
+      "name": "Portrait: Brannoc",
+      "path": "game/art/portraits/brannoc.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-dread": {
+      "name": "Portrait: Dread",
+      "path": "game/art/portraits/dread.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-murmur": {
+      "name": "Portrait: Murmur",
+      "path": "game/art/portraits/murmur.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-wrath": {
+      "name": "Portrait: Wrath",
+      "path": "game/art/portraits/wrath.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-lament": {
+      "name": "Portrait: Lament",
+      "path": "game/art/portraits/lament.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-vesper": {
+      "name": "Portrait: Vesper",
+      "path": "game/art/portraits/vesper.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-archivist": {
+      "name": "Portrait: Archivist",
+      "path": "game/art/portraits/archivist.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "portrait-hollow": {
+      "name": "Portrait: Hollow",
+      "path": "game/art/portraits/hollow.png",
+      "description": "Production: 256x256 dialogue portrait."
+    },
+    "music-title": {
+      "name": "Title theme",
+      "path": "game/audio/music/title.ogg",
+      "description": "Production: synthesized looping music (tools/audio/synth.py)."
+    },
+    "music-lanes": {
+      "name": "Cinder Lanes theme",
+      "path": "game/audio/music/lanes.ogg",
+      "description": "Production: synthesized looping music (tools/audio/synth.py)."
+    },
+    "music-boss": {
+      "name": "Boss theme",
+      "path": "game/audio/music/boss.ogg",
+      "description": "Production: synthesized looping music (tools/audio/synth.py)."
+    },
+    "music-final_boss": {
+      "name": "Final boss theme",
+      "path": "game/audio/music/final_boss.ogg",
+      "description": "Production: synthesized looping music (tools/audio/synth.py)."
+    },
+    "music-dawn": {
+      "name": "Dawn / ending theme",
+      "path": "game/audio/music/dawn.ogg",
+      "description": "Production: synthesized looping music (tools/audio/synth.py)."
+    }
+  }
+}

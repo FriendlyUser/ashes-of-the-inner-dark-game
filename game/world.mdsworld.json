@@ -1,0 +1,1536 @@
+{
+	"areas": {
+		"Dawn": {
+			"background": "holy_light",
+			"color": "#f0b860",
+			"music": "res://game/audio/music/dawn.ogg",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/10_glowmoth_greenhouse.tscn",
+			"subtitle": "The last lantern",
+			"title": "Dawn",
+			"weather": "light_shafts(color=Color(1.0, 0.9, 0.7, 0.45)), leaves(color_a=#ffd9a0, color_b=#ffb070, color_c=#fff0d0, leaf_size=4, fall_speed=30)"
+		},
+		"Mirrorglass Shrine": {
+			"background": "crystal_cave",
+			"boss_background": "arcane_vortex",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#9a6ad8",
+			"darkness": 0.15,
+			"music": "res://game/audio/music/mirror.ogg",
+			"objective": "Relight the lantern of Shame",
+			"objective_done_when": "boss:Vesper",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/06_abandoned_crystal_shrine.tscn",
+			"subtitle": "Every reflection is a stranger",
+			"title": "Mirrorglass Shrine",
+			"weather": "glitter, light_shafts(color=Color(0.85, 0.75, 1.0, 0.35))"
+		},
+		"Murkhollow": {
+			"background": "toxic_swamp",
+			"boss_background": "infection",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#5f8a3c",
+			"darkness": 0.3,
+			"music": "res://game/audio/music/murk.ogg",
+			"objective": "Relight the lantern of Doubt",
+			"objective_done_when": "boss:Murmur",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/04_fungal_grotto.tscn",
+			"subtitle": "The marsh of a thousand whispers",
+			"title": "Murkhollow",
+			"weather": "spore_cavern"
+		},
+		"The Cinder Lanes": {
+			"background": "ember_glow",
+			"boss_background": "blood_moon",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#c8643a",
+			"darkness": 0.25,
+			"music": "res://game/audio/music/lanes.ogg",
+			"objective": "Relight the lantern of Fear",
+			"objective_done_when": "boss:Dread",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/02_chained_cloister.tscn",
+			"subtitle": "Where the lamps went dark",
+			"title": "The Cinder Lanes",
+			"weather": "ashfall, embers(density=0.3)"
+		},
+		"The Drowned Halls": {
+			"background": "deep_water",
+			"boss_background": "deep_water, jellyfish",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#3a6ea8",
+			"darkness": 0.35,
+			"music": "res://game/audio/music/drown.ogg",
+			"objective": "Relight the lantern of Grief",
+			"objective_done_when": "boss:Lament",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/08_flooded_aqueduct_halls.tscn",
+			"subtitle": "Where grief is kept under water",
+			"title": "The Drowned Halls",
+			"weather": "wormways, drizzle"
+		},
+		"The Hollow Heart": {
+			"background": "void_pulse",
+			"boss_background": "void_pulse",
+			"boss_music": "res://game/audio/music/final_boss.ogg",
+			"color": "#6a4aa0",
+			"darkness": 0.45,
+			"music": "res://game/audio/music/hollow.ogg",
+			"objective": "Relight the lantern of Guilt",
+			"objective_done_when": "boss:The Hollow",
+			"parallax": "deep_cavern",
+			"subtitle": "The bottom of the Inner Dark",
+			"title": "The Hollow Heart",
+			"weather": "fog(color=#1a1028, density=0.35), wisps"
+		},
+		"The Root Archives": {
+			"background": "sunset_haze",
+			"boss_background": "sunset_haze, moths",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#c08a3a",
+			"darkness": 0.3,
+			"music": "res://game/audio/music/root.ogg",
+			"objective": "Relight the lantern of Regret",
+			"objective_done_when": "boss:The Archivist",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/07_hanging_root_archives.tscn",
+			"subtitle": "Every 'what if', filed forever",
+			"title": "The Root Archives",
+			"weather": "wisp_thicket"
+		},
+		"Thornwake Cathedral": {
+			"background": "storm_clouds",
+			"boss_background": "blood_moon, crows",
+			"boss_music": "res://game/audio/music/boss.ogg",
+			"color": "#a0303c",
+			"darkness": 0.2,
+			"music": "res://game/audio/music/thorn.ogg",
+			"objective": "Relight the lantern of Anger",
+			"objective_done_when": "boss:Wrath",
+			"parallax": "res://asset_packs/painted_parallax/backgrounds/09_twilight_thorn_thicket.tscn",
+			"subtitle": "Every stone remembers your anger",
+			"title": "Thornwake Cathedral",
+			"weather": "storm"
+		}
+	},
+	"format": "mds_world",
+	"layers": [
+		"Main"
+	],
+	"links": [],
+	"name": "Ashes of the Inner Dark",
+	"pins": [],
+	"rooms": {
+		"Cinder_Lair": {
+			"area": "The Cinder Lanes",
+			"boss": "Dread",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:Dread"
+					],
+					"side": "bot",
+					"to": "Murk_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Cinder_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				6912.0,
+				-216.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/cinder_lair.tscn",
+			"scene_path": "res://game/rooms/cinder_lair.tscn",
+			"type": "boss"
+		},
+		"Cinder_Path": {
+			"area": "The Cinder Lanes",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Cinder_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Cinder_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				1152.0,
+				0.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/cinder_path.tscn",
+			"scene_path": "res://game/rooms/cinder_path.tscn"
+		},
+		"Cinder_Shrine": {
+			"area": "The Cinder Lanes",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Cinder_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Cinder_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				3456.0,
+				0.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/cinder_shrine.tscn",
+			"scene_path": "res://game/rooms/cinder_shrine.tscn"
+		},
+		"Cinder_Threshold": {
+			"area": "The Cinder Lanes",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Cinder_Path",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				0.0,
+				0.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/cinder_threshold.tscn",
+			"scene_path": "res://game/rooms/cinder_threshold.tscn"
+		},
+		"Cinder_Trial": {
+			"area": "The Cinder Lanes",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Cinder_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"requires": [
+						"dash"
+					],
+					"side": "right",
+					"to": "Cinder_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				4608.0,
+				0.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/cinder_trial.tscn",
+			"scene_path": "res://game/rooms/cinder_trial.tscn"
+		},
+		"Dawn": {
+			"area": "Dawn",
+			"gates": {
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Hollow_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				52416.0,
+				4536.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/dawn.tscn",
+			"scene_path": "res://game/rooms/dawn.tscn"
+		},
+		"Drown_Lair": {
+			"area": "The Drowned Halls",
+			"boss": "Lament",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:Lament"
+					],
+					"side": "bot",
+					"to": "Mirror_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Drown_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				29376.0,
+				1728.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/drown_lair.tscn",
+			"scene_path": "res://game/rooms/drown_lair.tscn",
+			"type": "boss"
+		},
+		"Drown_Path": {
+			"area": "The Drowned Halls",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Drown_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Drown_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				23616.0,
+				1944.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/drown_path.tscn",
+			"scene_path": "res://game/rooms/drown_path.tscn"
+		},
+		"Drown_Shrine": {
+			"area": "The Drowned Halls",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Drown_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Drown_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				25920.0,
+				1944.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/drown_shrine.tscn",
+			"scene_path": "res://game/rooms/drown_shrine.tscn"
+		},
+		"Drown_Threshold": {
+			"area": "The Drowned Halls",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Drown_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Thorn_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				22464.0,
+				1944.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/drown_threshold.tscn",
+			"scene_path": "res://game/rooms/drown_threshold.tscn"
+		},
+		"Drown_Trial": {
+			"area": "The Drowned Halls",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Drown_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"requires": [
+						"glide"
+					],
+					"side": "right",
+					"to": "Drown_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				27072.0,
+				1944.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/drown_trial.tscn",
+			"scene_path": "res://game/rooms/drown_trial.tscn"
+		},
+		"Hollow_Lair": {
+			"area": "The Hollow Heart",
+			"boss": "The Hollow",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:The Hollow"
+					],
+					"side": "bot",
+					"to": "Dawn",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Hollow_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				51840.0,
+				3672.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/hollow_lair.tscn",
+			"scene_path": "res://game/rooms/hollow_lair.tscn",
+			"type": "boss"
+		},
+		"Hollow_Path": {
+			"area": "The Hollow Heart",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Hollow_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Hollow_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				46080.0,
+				3888.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/hollow_path.tscn",
+			"scene_path": "res://game/rooms/hollow_path.tscn"
+		},
+		"Hollow_Shrine": {
+			"area": "The Hollow Heart",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Hollow_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Hollow_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				48384.0,
+				3888.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/hollow_shrine.tscn",
+			"scene_path": "res://game/rooms/hollow_shrine.tscn"
+		},
+		"Hollow_Threshold": {
+			"area": "The Hollow Heart",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Hollow_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Root_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				44928.0,
+				3888.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/hollow_threshold.tscn",
+			"scene_path": "res://game/rooms/hollow_threshold.tscn"
+		},
+		"Hollow_Trial": {
+			"area": "The Hollow Heart",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						300.0
+					],
+					"side": "left",
+					"to": "Hollow_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"requires": [
+						"ground_pound"
+					],
+					"side": "right",
+					"to": "Hollow_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				49536.0,
+				3888.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/hollow_trial.tscn",
+			"scene_path": "res://game/rooms/hollow_trial.tscn"
+		},
+		"Mirror_Lair": {
+			"area": "Mirrorglass Shrine",
+			"boss": "Vesper",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:Vesper"
+					],
+					"side": "bot",
+					"to": "Root_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Mirror_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				36864.0,
+				2376.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/mirror_lair.tscn",
+			"scene_path": "res://game/rooms/mirror_lair.tscn",
+			"type": "boss"
+		},
+		"Mirror_Path": {
+			"area": "Mirrorglass Shrine",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Mirror_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Mirror_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				31104.0,
+				2592.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/mirror_path.tscn",
+			"scene_path": "res://game/rooms/mirror_path.tscn"
+		},
+		"Mirror_Shrine": {
+			"area": "Mirrorglass Shrine",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Mirror_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Mirror_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				33408.0,
+				2592.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/mirror_shrine.tscn",
+			"scene_path": "res://game/rooms/mirror_shrine.tscn"
+		},
+		"Mirror_Threshold": {
+			"area": "Mirrorglass Shrine",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Mirror_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Drown_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				29952.0,
+				2592.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/mirror_threshold.tscn",
+			"scene_path": "res://game/rooms/mirror_threshold.tscn"
+		},
+		"Mirror_Trial": {
+			"area": "Mirrorglass Shrine",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Mirror_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"requires": [
+						"super_attack"
+					],
+					"side": "right",
+					"to": "Mirror_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				34560.0,
+				2592.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/mirror_trial.tscn",
+			"scene_path": "res://game/rooms/mirror_trial.tscn"
+		},
+		"Murk_Lair": {
+			"area": "Murkhollow",
+			"boss": "Murmur",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:Murmur"
+					],
+					"side": "bot",
+					"to": "Thorn_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Murk_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				14400.0,
+				432.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/murk_lair.tscn",
+			"scene_path": "res://game/rooms/murk_lair.tscn",
+			"type": "boss"
+		},
+		"Murk_Path": {
+			"area": "Murkhollow",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Murk_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Murk_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				8640.0,
+				648.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/murk_path.tscn",
+			"scene_path": "res://game/rooms/murk_path.tscn"
+		},
+		"Murk_Shrine": {
+			"area": "Murkhollow",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Murk_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Murk_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				10944.0,
+				648.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/murk_shrine.tscn",
+			"scene_path": "res://game/rooms/murk_shrine.tscn"
+		},
+		"Murk_Threshold": {
+			"area": "Murkhollow",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Murk_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Cinder_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				7488.0,
+				648.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/murk_threshold.tscn",
+			"scene_path": "res://game/rooms/murk_threshold.tscn"
+		},
+		"Murk_Trial": {
+			"area": "Murkhollow",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Murk_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						230.0
+					],
+					"requires": [
+						"double_jump"
+					],
+					"side": "right",
+					"to": "Murk_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				12096.0,
+				648.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/murk_trial.tscn",
+			"scene_path": "res://game/rooms/murk_trial.tscn"
+		},
+		"Root_Lair": {
+			"area": "The Root Archives",
+			"boss": "The Archivist",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:The Archivist"
+					],
+					"side": "bot",
+					"to": "Hollow_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Root_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				44352.0,
+				3024.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/root_lair.tscn",
+			"scene_path": "res://game/rooms/root_lair.tscn",
+			"type": "boss"
+		},
+		"Root_Path": {
+			"area": "The Root Archives",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Root_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Root_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				38592.0,
+				3240.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/root_path.tscn",
+			"scene_path": "res://game/rooms/root_path.tscn"
+		},
+		"Root_Shrine": {
+			"area": "The Root Archives",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Root_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Root_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				40896.0,
+				3240.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/root_shrine.tscn",
+			"scene_path": "res://game/rooms/root_shrine.tscn"
+		},
+		"Root_Threshold": {
+			"area": "The Root Archives",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Root_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Mirror_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				37440.0,
+				3240.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/root_threshold.tscn",
+			"scene_path": "res://game/rooms/root_threshold.tscn"
+		},
+		"Root_Trial": {
+			"area": "The Root Archives",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Root_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						190.0
+					],
+					"requires": [
+						"grapple"
+					],
+					"side": "right",
+					"to": "Root_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				42048.0,
+				3240.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/root_trial.tscn",
+			"scene_path": "res://game/rooms/root_trial.tscn"
+		},
+		"Thorn_Lair": {
+			"area": "Thornwake Cathedral",
+			"boss": "Wrath",
+			"gates": {
+				"bot1": {
+					"pos": [
+						1500.0,
+						864.0
+					],
+					"requires": [
+						"boss:Wrath"
+					],
+					"side": "bot",
+					"to": "Drown_Threshold",
+					"to_gate": "top1"
+				},
+				"left1": {
+					"pos": [
+						0.0,
+						708.0
+					],
+					"side": "left",
+					"to": "Thorn_Trial",
+					"to_gate": "right1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				21888.0,
+				1080.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1728.0,
+					864.0
+				]
+			],
+			"scene": "res://game/rooms/thorn_lair.tscn",
+			"scene_path": "res://game/rooms/thorn_lair.tscn",
+			"type": "boss"
+		},
+		"Thorn_Path": {
+			"area": "Thornwake Cathedral",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Thorn_Threshold",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Thorn_Shrine",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				16128.0,
+				1296.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/thorn_path.tscn",
+			"scene_path": "res://game/rooms/thorn_path.tscn"
+		},
+		"Thorn_Shrine": {
+			"area": "Thornwake Cathedral",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Thorn_Path",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Thorn_Trial",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				18432.0,
+				1296.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/thorn_shrine.tscn",
+			"scene_path": "res://game/rooms/thorn_shrine.tscn"
+		},
+		"Thorn_Threshold": {
+			"area": "Thornwake Cathedral",
+			"gates": {
+				"right1": {
+					"pos": [
+						1152.0,
+						500.0
+					],
+					"side": "right",
+					"to": "Thorn_Path",
+					"to_gate": "left1"
+				},
+				"top1": {
+					"pos": [
+						924.0,
+						0.0
+					],
+					"side": "top",
+					"to": "Murk_Lair",
+					"to_gate": "bot1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				14976.0,
+				1296.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					1152.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/thorn_threshold.tscn",
+			"scene_path": "res://game/rooms/thorn_threshold.tscn"
+		},
+		"Thorn_Trial": {
+			"area": "Thornwake Cathedral",
+			"gates": {
+				"left1": {
+					"pos": [
+						0.0,
+						500.0
+					],
+					"side": "left",
+					"to": "Thorn_Shrine",
+					"to_gate": "right1"
+				},
+				"right1": {
+					"pos": [
+						2304.0,
+						140.0
+					],
+					"requires": [
+						"wall_jump"
+					],
+					"side": "right",
+					"to": "Thorn_Lair",
+					"to_gate": "left1"
+				}
+			},
+			"layer": 0,
+			"origin": [
+				19584.0,
+				1296.0
+			],
+			"rects": [
+				[
+					0.0,
+					0.0,
+					2304.0,
+					648.0
+				]
+			],
+			"scene": "res://game/rooms/thorn_trial.tscn",
+			"scene_path": "res://game/rooms/thorn_trial.tscn"
+		}
+	},
+	"settings": {
+		"default_room_size": [
+			1152,
+			648
+		],
+		"grid": 64,
+		"save_distance_warn": 5
+	},
+	"start_room": "Cinder_Threshold",
+	"version": 1
+}

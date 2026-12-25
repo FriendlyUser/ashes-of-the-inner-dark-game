@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_world_game.gd" id="1_nrbry"]
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/player/mds_player.tscn" id="2_iswgq"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/player/mds_player.gd" id="3_7tmf6"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_item_data.gd" id="5_jdpby"]
+[ext_resource type="Resource" path="res://game/data/lamp_oil.tres" id="6_58yx1"]
+[ext_resource type="Resource" path="res://game/data/heart_ember.tres" id="7_hbvmx"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_ability_data.gd" id="8_fegy3"]
+[ext_resource type="Resource" path="res://game/data/dash.tres" id="9_pvdu1"]
+[ext_resource type="Resource" path="res://game/data/double_jump.tres" id="10_cf130"]
+[ext_resource type="Resource" path="res://game/data/wall_jump.tres" id="11_posua"]
+[ext_resource type="Resource" path="res://game/data/glide.tres" id="12_gvtgv"]
+[ext_resource type="Resource" path="res://game/data/super_attack.tres" id="13_5ywmu"]
+[ext_resource type="Resource" path="res://game/data/grapple.tres" id="14_mhp6k"]
+[ext_resource type="Resource" path="res://game/data/ground_pound.tres" id="15_vkvnp"]
+[ext_resource type="Script" path="res://game/scripts/director.gd" id="28_urpib"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/mds_gameplay.gd" id="33_mh1fh"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_room_camera.gd" id="34_avony"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_camera_director.gd" id="35_8tfxx"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_music.gd" id="36_15634"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/ui/world_map_view.gd" id="37_2kr6o"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_area_title.gd" id="38_fqr2c"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/nodes/mds_objective_banner.gd" id="39_au36g"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_hud.gd" id="40_oacl0"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_toast.gd" id="41_q6yak"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_ability_popup.gd" id="42_w3h8t"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_pause_menu.gd" id="43_seuhy"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_dialogue_box.gd" id="44_cdllp"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/ui/mds_shop_screen.gd" id="45_12t26"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qrpi"]
+size = Vector2(28, 60)
+
+[node name="AshesOfTheInnerDarkGame" type="Node2D" unique_id=266060040 node_paths=PackedStringArray("player", "camera", "map_view", "room_camera")]
+script = ExtResource("1_nrbry")
+world_file = "res://game/world.mdsworld.json"
+starting_room = "Cinder_Threshold"
+player = NodePath("Player")
+camera = NodePath("Player/Camera2D")
+map_view = NodePath("UI/Map")
+room_camera = NodePath("RoomCamera")
+enforce_requirements = true
+light_groups = PackedStringArray("player", "enemy", "lantern")
+save_file = "user://ashes_save.json"
+exploration_file = "user://ashes_exploration.json"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1769360487 instance=ExtResource("2_iswgq")]
+script = ExtResource("3_7tmf6")
+abilities_without_game = PackedStringArray()
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1413310692]
+shape = SubResource("RectangleShape2D_1qrpi")
+
+[node name="Gameplay" type="Node" parent="." unique_id=154009544]
+script = ExtResource("33_mh1fh")
+fragments_per_upgrade = 1
+items_database = Array[ExtResource("5_jdpby")]([ExtResource("6_58yx1"), ExtResource("7_hbvmx")])
+abilities_database = Array[ExtResource("8_fegy3")]([ExtResource("9_pvdu1"), ExtResource("10_cf130"), ExtResource("11_posua"), ExtResource("12_gvtgv"), ExtResource("13_5ywmu"), ExtResource("14_mhp6k"), ExtResource("15_vkvnp")])
+
+[node name="RoomCamera" type="Node2D" parent="." unique_id=1686126991 node_paths=PackedStringArray("camera", "target")]
+script = ExtResource("34_avony")
+camera = NodePath("../Player/Camera2D")
+target = NodePath("../Player")
+
+[node name="Director" type="Node" parent="RoomCamera" unique_id=335490534]
+script = ExtResource("35_8tfxx")
+quiet_states = PackedStringArray("IDLE", "PATROL", "PASSIVE", "INTRO", "INACTIVE", "DEAD", "WANDER", "REST", "SLEEP")
+
+[node name="Music" type="Node" parent="." unique_id=962312815]
+script = ExtResource("36_15634")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=77661256]
+
+[node name="Map" type="Control" parent="UI" unique_id=1230107416]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 220.0
+grow_horizontal = 0
+script = ExtResource("37_2kr6o")
+world_file = "res://game/world.mdsworld.json"
+follow_player = true
+
+[node name="AreaTitle" type="Control" parent="UI" unique_id=1250349468]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("38_fqr2c")
+
+[node name="ObjectiveBanner" type="Control" parent="UI" unique_id=1592186842]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("39_au36g")
+
+[node name="Hud" type="Control" parent="UI" unique_id=393508135]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("40_oacl0")
+
+[node name="Toast" type="Control" parent="UI" unique_id=2131209501]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("41_q6yak")
+
+[node name="AbilityPopup" type="Control" parent="UI" unique_id=1726886874]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("42_w3h8t")
+confirm_actions = PackedStringArray("ui_accept", "jump", "attack", "interact")
+
+[node name="PauseMenu" type="Control" parent="UI" unique_id=368054803]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("43_seuhy")
+close_actions = PackedStringArray("ui_cancel", "pause")
+
+[node name="DialogueBox" type="Control" parent="UI" unique_id=1613696560]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("44_cdllp")
+advance_actions = PackedStringArray("ui_accept", "interact", "jump", "attack")
+close_actions = PackedStringArray()
+
+[node name="ShopScreen" type="Control" parent="UI" unique_id=1018866475]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("45_12t26")
+close_actions = PackedStringArray("ui_cancel")
+
+[node name="Director" type="Node" parent="." unique_id=2042220915]
+script = ExtResource("28_urpib")

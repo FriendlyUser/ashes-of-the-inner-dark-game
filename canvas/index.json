@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "e1364a05-7522-415e-a4f8-6ff5d4e7251b",
+      "name": "Game Design"
+    }
+  ],
+  "documents": [
+    {
+      "id": "design",
+      "title": "Ashes of the Inner Dark \u2014 Game Design"
+    }
+  ],
+  "mainDocumentId": "design"
+}

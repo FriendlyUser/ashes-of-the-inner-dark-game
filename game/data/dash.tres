@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MDSAbilityData" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_ability_data.gd" id="1_vetjp"]
+
+[resource]
+script = ExtResource("1_vetjp")
+id = "dash"
+display_name = "Ember Step"
+description = "Press DASH to burst forward along the ground, quick enough to cross fire."
+requires = PackedStringArray()
+input_action = &"dash"

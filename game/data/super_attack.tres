@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MDSAbilityData" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaDeveloperSystem/gameplay/resources/mds_ability_data.gd" id="1_tuca8"]
+
+[resource]
+script = ExtResource("1_tuca8")
+id = "super_attack"
+display_name = "Shatterlight"
+description = "Your blade now shatters mirrored walls."
+category = 1
+requires = PackedStringArray()
+input_action = &"attack"

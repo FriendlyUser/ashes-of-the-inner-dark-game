@@ -1,0 +1,14 @@
+.godot/
+.ohmygame/build/
+
+# Android Gradle build template (reinstall with --install-android-build-template)
+android/
+*.jks
+*.keystore
+export_credentials.cfg
+
+# Local export output
+builds/
+*.aab
+*.apk
+

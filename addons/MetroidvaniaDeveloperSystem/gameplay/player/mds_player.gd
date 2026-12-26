@@ -87,6 +87,8 @@ var _shape: CollisionShape2D
 var _rect: RectangleShape2D
 var _height := 1.0
 var _safe_timer := 0.0
+## Seconds left without control after a hazard put the player back on safe ground.
+var _respawn_grace := 0.0
 var _exceptions: Dictionary = {} ## one-way platform -> seconds left of dropping through it
 var _buffs: Array = [] ## {stat, amount, left}
 
@@ -262,6 +264,7 @@ func _tick(delta: float) -> void:
 	dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
 	coyote_left = maxf(0.0, coyote_left - delta)
 	steer_lock_left = maxf(0.0, steer_lock_left - delta)
+	_respawn_grace = maxf(0.0, _respawn_grace - delta)
 	for b: Object in _exceptions.keys():
 		_exceptions[b] = float(_exceptions[b]) - delta
 		if _exceptions[b] <= 0.0 or not is_instance_valid(b):
@@ -281,7 +284,7 @@ func _tick(delta: float) -> void:
 
 ## Whether the player listens to its controls now (not locked, resting, dead or paused).
 func can_take_input() -> bool:
-	if not input_enabled or not is_inside_tree() or get_tree().paused:
+	if not input_enabled or not is_inside_tree() or get_tree().paused or _respawn_grace > 0.0:
 		return false
 	return not (machine.is_in(&"Locked") or machine.is_in(&"Rest") or machine.is_in(&"Dead"))
 
@@ -537,7 +540,9 @@ func _track_safe_ground(delta: float) -> void:
 		_safe_timer = 0.0
 		return
 	_safe_timer += delta
-	if _safe_timer >= safe_ground_time:
+	# Only where both feet stand on ground at the current floor level: the last frame on the floor
+	# can be overhanging the lip of a pit, and respawning there drops the player straight back in.
+	if _safe_timer >= safe_ground_time and _feet_supported(global_position):
 		safe_position = global_position
 
 ## Back to the checkpoint touched in this room, else the last safe ground (after a hazard).
@@ -545,12 +550,50 @@ func respawn_to_safe_ground() -> void:
 	var at := checkpoint_position if checkpoint_position != Vector2.INF else safe_position
 	if at == Vector2.INF:
 		return
-	global_position = at
+	global_position = _firm_ground_near(at)
 	velocity = Vector2.ZERO
+	# A moment without control so holding the direction that fell does not walk straight back in.
+	_respawn_grace = 0.3
 	health.grant_iframes(maxf(health.iframe_time, 1.0))
 	if machine.has_state(&"Fall"):
 		machine.force(&"Fall")
 	respawned.emit()
+
+## [param at] when both feet stand on ground there, else the nearest spot beside it that does; so
+## a hazard never puts the player back on the lip of the pit it just climbed out of.
+func _firm_ground_near(at: Vector2) -> Vector2:
+	if _feet_supported(at):
+		return at
+	var sz := _rect.size if _rect else body_size
+	var step := maxf(8.0, sz.x * 0.25)
+	for i in 12:
+		for dir in [-facing, facing]:
+			var c := at + Vector2(step * float(i + 1) * float(dir), 0.0)
+			if _feet_supported(c):
+				return c
+	return at
+
+## Whether both feet stand on the world layer at about the height of [param at] (not over a hole,
+## and not on a lower ledge).
+func _feet_supported(at: Vector2) -> bool:
+	if not is_inside_tree():
+		return true
+	var space := get_world_2d().direct_space_state
+	if not space:
+		return true
+	var sz := _rect.size if _rect else body_size
+	var half := maxf(2.0, sz.x * 0.5 - 4.0)
+	var foot_y := at.y + sz.y * 0.5
+	var q := PhysicsRayQueryParameters2D.new()
+	q.collision_mask = MDSGameplaySetup.bit("world")
+	q.exclude = [get_rid()]
+	for x in [at.x - half, at.x + half]:
+		q.from = Vector2(x, foot_y - 4.0)
+		q.to = Vector2(x, foot_y + 8.0)
+		var hit := space.intersect_ray(q)
+		if hit.is_empty() or float(hit.position.y) > foot_y + 6.0 or (hit.normal as Vector2).y > -0.6:
+			return false
+	return true
 
 ## A checkpoint ([MDSCheckpoint]) touched: hazards send the player there in this room.
 func set_checkpoint(at: Vector2) -> void:
@@ -559,6 +602,7 @@ func set_checkpoint(at: Vector2) -> void:
 func _on_room_loaded(_room: String) -> void:
 	checkpoint_position = Vector2.INF
 	safe_position = global_position
+	_respawn_grace = 0.0
 	hazards_touching = 0
 	water_zones.clear()
 	climbables.clear()

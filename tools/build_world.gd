@@ -297,7 +297,9 @@ func _path(p: Plan, k: int) -> void:
 			_enemy(p, "flyer", Vector2(1100, 260), k)
 			_enemy(p, "charger", Vector2(2050, F - 24), k)
 		5:
-			_seg_mirror_wall(p, 384)
+			# Shift the mirror wall 24 px left: its overhead block must end clear of the glide-gap rock,
+			# or the block's right edge overlaps the rock face and the double jump bonks the ceiling.
+			_seg_mirror_wall(p, 360)
 			_seg_glide_gap(p, 768)
 			_seg_pit(p, 1536)
 			_enemy(p, "charger", Vector2(1650, F - 24), k)
